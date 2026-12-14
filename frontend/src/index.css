@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Live Route Map — dark base under tiles + invert light OSM tiles to match
+   the dark theme (markers/polylines live in sibling panes and are untouched). */
+.logimind-map.leaflet-container {
+  background: #161c28;
+}
+.logimind-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.92);
+}
+.logimind-map .leaflet-control-attribution {
+  background: rgba(11, 15, 23, 0.75) !important;
+  color: #9ca3af;
+}
+.logimind-map .leaflet-control-attribution a {
+  color: #7dd3fc;
+}
+
+/* Pulsing animation for the driver truck marker on the travel map. */
+@keyframes logimindPulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
